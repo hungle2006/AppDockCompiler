@@ -37,4 +37,4 @@ window.addEventListener('hashchange',route);window.addEventListener('online',()=
 const params=new URLSearchParams(location.search);if(params.has('auth')){const messages={denied:'Tài khoản này không có quyền quản trị AppDock.',failed:'Đăng nhập chưa hoàn tất. Vui lòng thử lại.',cancelled:'Bạn đã hủy đăng nhập.',invalid:'Phiên đăng nhập đã hết hạn. Vui lòng thử lại.',unavailable:'Đăng nhập Google chưa được cấu hình.'};toast(messages[params.get('auth')]||'Vui lòng thử đăng nhập lại.');history.replaceState(null,'',location.pathname+location.hash)}
 try{account=await api('session');if(account.admin){$('#login').href='#manage';$('#login').querySelector('span:last-child').textContent='Quản trị';$('#profile-name').textContent=account.email;$('#profile-description').textContent='Quản trị viên'}}catch{}
 await route();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+
