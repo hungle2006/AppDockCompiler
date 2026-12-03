@@ -1,0 +1,57 @@
+
+/* Responsive firmware workspace */
+:root { --firmware-motion: 190ms cubic-bezier(.2, .7, .25, 1); }
+
+.main, .main-grid > *, .topbar > *, .panel-header > *, .card-details,
+.usb-header > *, .build-header > *, .admin-layout > *, .variable-grid > * {
+  min-inline-size: 0;
+}
+
+.topbar h1, .panel-header h2, .card-details strong, .variable-head, .build-header h2 {
+  overflow-wrap: anywhere;
+}
+
+.panel-header { flex-wrap: wrap; gap: 8px 14px; }
+.panel-header > :first-child { flex: 1 1 170px; }
+.panel-header .count { max-inline-size: 100%; white-space: normal; }
+.main-grid, .admin-layout, .variable-grid { min-inline-size: 0; }
+.usb-actions, .build-buttons, .admin-footer { flex-wrap: wrap; }
+.source, .console pre { max-inline-size: 100%; }
+:is(.firmware-card, .button, .navitem) {
+  transition: background-color var(--firmware-motion), border-color var(--firmware-motion),
+    color var(--firmware-motion), box-shadow var(--firmware-motion),
+    transform var(--firmware-motion);
+}
+
+@media (min-width: 671px) and (max-width: 930px) {
+  .top-actions { flex-direction: row; flex-wrap: wrap; }
+  .topbar { flex-wrap: wrap; }
+}
+
+@media (max-width: 670px) {
+  .main {
+    padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right));
+  }
+  .topbar { padding: 20px 16px; }
+  .topbar h1 { font-size: clamp(22px, 6vw, 27px); }
+  .top-actions { flex-wrap: wrap; }
+  .top-actions .button, .usb-actions .button, .build-buttons .button {
+    min-block-size: 44px;
+    white-space: normal;
+    text-align: center;
+  }
+  .stepstrip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .stepstrip .dash { display: none; }
+  .step { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .usb-selector { grid-template-columns: minmax(0, 1fr) auto; }
+  .usb-selector > * { min-inline-size: 0; }
+  .searchwrap input, #config-form :is(input, select), .usb-selector select { font-size: 16px; }
+}
+
+@media (max-width: 380px) {
+  .variable-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (hover: none) {
+  .button:not(:disabled):hover, .firmware-card:hover, .navitem:hover { transform: none; }
+}

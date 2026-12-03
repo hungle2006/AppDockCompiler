@@ -1,0 +1,2 @@
+import {db,session,headers,failure} from '../lib/core.js';
+export default async function(req,res){headers(res);try{if(req.method!=='GET')return res.status(405).end();const s=await session(req);const items=await db().query("SELECT id,kind,title,body,app_id,created_at FROM hub_notifications WHERE expires_at>now() AND (audience='all' OR ($1 AND audience='admin')) ORDER BY created_at DESC LIMIT 50",[s.admin]);return res.json({ok:true,notifications:items})}catch(e){return failure(res,e)}}

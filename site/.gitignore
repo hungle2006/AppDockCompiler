@@ -1,0 +1,5 @@
+node_modules/
+public/upload-client.js
+public/firmware-vendor.js
+.vercel/
+.env*
