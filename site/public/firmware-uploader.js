@@ -29,7 +29,7 @@ export function mountFlashMode(button,id){
  const label=document.createElement("label");label.className="field";const title=document.createElement("span");title.textContent="Chế độ nạp ESP";
  const select=document.createElement("select");select.id=id+"-select";select.setAttribute("aria-describedby",id+"-hint");
  const descriptions={
-  overwrite:["Ghi đè · ưu tiên giữ cấu hình (khuyến nghị)","Giữ Wi-Fi và Firebase khi xác minh được vùng NVS tương thích. Nếu không, AppDock cảnh báo trước khi ghi."],
+  overwrite:["Ghi đè (giữ cấu hình khi có thể)","Giữ Wi-Fi và Firebase khi xác minh được vùng NVS tương thích. Nếu không, AppDock cảnh báo trước khi ghi."],
   full:["Nạp lại toàn bộ firmware","Ghi toàn bộ các vùng trong gói firmware; có thể ghi đè cấu hình. Không xóa toàn bộ chip."],
   erase:["Xóa sạch Flash rồi nạp mới","Xóa mọi dữ liệu trên mạch, kể cả Wi-Fi/Firebase. Cần xác nhận hai lần và ghép nối lại."]
  };

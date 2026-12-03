@@ -1,1 +1,1 @@
-try {document.documentElement.dataset.appdockTheme = localStorage.getItem('appdock-theme-v1') === 'dark' ? 'dark' : 'light';} catch {}
+try{const value=localStorage.getItem('appdock-theme-v1');const dark=value?value==='dark':localStorage.getItem('appdock-dark')==='true';document.documentElement.classList.toggle('dark',dark);document.documentElement.dataset.appdockTheme=dark?'dark':'light'}catch{}

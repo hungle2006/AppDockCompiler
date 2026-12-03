@@ -7,10 +7,10 @@
  function attach(){
   let box=document.getElementById('esp-light-connect-note');
   if(!box){
-   box=document.createElement('section');box.id='esp-light-connect-note';
+   box=document.createElement('details');box.id='esp-light-connect-note';
    box.className='fw-firebase';
-   const heading=document.createElement('h3');heading.textContent='Kết nối Firebase';const header=document.createElement('div');header.className='fw-section-head';const tag=document.createElement('span');tag.className='fw-count';tag.textContent='Đã tích hợp';header.append(heading,tag);
-   const note=document.createElement('p');note.textContent='Cloud Firestore · esplight-a94ff (đã tích hợp). Sau khi biên dịch và nạp, chọn JSON ghép nối, nhập Wi-Fi và gửi qua USB. Không gửi mật khẩu Wi-Fi hoặc JSON lên máy chủ biên dịch.';note.className='fw-section-note';
+   const heading=document.createElement('h3');heading.textContent='Kết nối Firebase';const header=document.createElement('summary');header.className='fw-section-head';const tag=document.createElement('span');tag.className='fw-count';tag.textContent='Sau khi nạp';header.append(heading,tag);header.insertAdjacentHTML('beforeend','<svg class="glyph fw-toggle" viewBox="0 0 256 256" aria-hidden="true"><use href="/ui-icons.svg#chevron"></use></svg>');
+   const note=document.createElement('p');note.textContent='Sau khi nạp, gửi JSON và Wi-Fi qua USB. Thông tin này không được gửi lên máy chủ biên dịch.';note.className='fw-section-note';
    const download=document.createElement('a');download.href='https://esp-light-control.vercel.app/';download.target='_blank';download.rel='noopener noreferrer';download.className='button light';download.textContent='Mở ESP Light · tải JSON';download.classList.add('fw-json-link');
    const label=document.createElement('label');label.className='field';
    const caption=document.createElement('span');caption.textContent='File JSON ghép nối';
