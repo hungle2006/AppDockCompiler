@@ -1,6 +1,6 @@
 import {token,hash,cookies,cookie,db,headers,origin} from '../lib/core.js';
 export default async function(req,res){headers(res);try{
- const callback='https://anh-app-hub.vercel.app/api/google';
+ const callback='https://anh-app-hub.vercel.app/api/google?action=callback';
  if(req.query.error){res.setHeader('Set-Cookie',cookie('appdock_oauth','',0));return res.redirect('/?auth=cancelled')}
  if(!req.query.code){
   if(!process.env.GOOGLE_CLIENT_ID||!process.env.GOOGLE_CLIENT_SECRET)return res.redirect('/?auth=unavailable');
