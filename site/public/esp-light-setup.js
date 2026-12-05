@@ -2,7 +2,7 @@
 (() => {
  const $ = id => document.getElementById(id);
  $('phone').required=false;
- $('phone').closest('label').querySelector('small').textContent='Không bắt buộc. Nếu gọi cảnh báo SIM800L, nhập mã quốc gia, ví dụ +8490…';
+ $('phone').closest('label').querySelector('small').textContent='Không bắt buộc. Nếu dùng chức năng gọi cảnh báo qua module SIM, nhập mã quốc gia, ví dụ +8490…';
  let pair = null, port = null, reader = null, readTask = null, pending = false, ackTimer = null;
  const status = (text, error = false) => { $('status').textContent = text; $('status').className = 'status' + (error ? ' error' : ''); };
  const probe=document.createElement('button');probe.type='button';probe.id='esp-probe';probe.textContent='Kiểm tra ESP32 (STATUS)';probe.disabled=true;$('disconnect').after(probe);

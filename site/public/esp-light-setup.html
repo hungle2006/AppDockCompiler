@@ -11,17 +11,17 @@
 <body>
 <header class="setup-header"><a class="brand" href="/"><span class="brand-icon" aria-hidden="true">A</span>AppDock</a><a class="text-link" href="/firmware"><svg class="glyph" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="/ui-icons.svg#back"></use></svg>Về firmware</a></header>
 <main class="setup-main" id="main">
-<div class="eyebrow">ESP32 / SIM800L</div><h1>Kết nối ESP Light</h1>
+<div class="eyebrow">ESP32 / SIM 2G–4G</div><h1>Kết nối ESP Light</h1>
 <p class="intro">Sau khi nạp firmware, gửi JSON ghép nối và Wi-Fi vào ESP32 qua USB. Thông tin này không được tải lên máy chủ.</p>
-<div class="note">Trong ESP Light Control, tạo thiết bị với <strong>GPIO27 · HIGH = Bật</strong>. Hai relay GPIO27/26 chạy cùng một lệnh. Cảnh báo đã chốt luôn giữ cả hai ở LOW.</div>
+<div class="note">Trong ESP Light Control, tạo thiết bị với <strong>GPIO27 · HIGH = Bật</strong>. Hai relay GPIO27/26 chạy cùng một lệnh. Khi cảnh báo chưa được xác nhận tại chỗ, lệnh relay giữ LOW. Chỉ thử nghiệm tải 5V DC cách ly.</div>
 <div class="grid">
 <section class="panel">
 <h2>Thông tin kết nối</h2>
 <form id="setup-form" autocomplete="off">
-<label>JSON ghép nối từ ESP Light<input type="file" id="pair-file" accept=".json,application/json" required><small id="pair-info">Chọn file JSON tải lúc thêm thiết bị.</small></label>
+<label>ESP JSON · JSON ghép nối từ ESP Light<input type="file" id="pair-file" accept=".json,application/json" required><small id="pair-info">Chọn file JSON tải lúc thêm thiết bị.</small></label>
 <label>Tên Wi-Fi 2,4 GHz<input id="ssid" maxlength="32" required autocomplete="off"></label>
 <label>Mật khẩu Wi-Fi<input id="wifi-password" type="password" maxlength="64" autocomplete="new-password"><small>Để trống nếu mạng không có mật khẩu.</small></label>
-<label>Số điện thoại nhận cảnh báo<input id="phone" type="tel" placeholder="+84901234567" maxlength="16" pattern="\+[0-9]{8,15}" required autocomplete="off"><small>Nhập mã quốc gia, ví dụ đổi 090… thành +8490…</small></label>
+<label>Số điện thoại nhận cảnh báo<input id="phone" type="tel" placeholder="+84901234567" maxlength="16" pattern="\+[0-9]{8,15}" autocomplete="off"><small>Không bắt buộc. Nhập mã quốc gia, ví dụ đổi 090… thành +8490…</small></label>
 <button class="primary" id="send" type="submit" disabled>Gửi cấu hình vào ESP32</button>
 </form>
 </section>
@@ -38,10 +38,10 @@
 </section>
 <section class="panel full">
 <h2>Kiểm tra kết nối</h2>
-<p>App hiển thị trạng thái relay, IP, tín hiệu Wi-Fi và lần kết nối. ADC, trạng thái chốt và cuộc gọi hiện xem qua Serial. Đã chốt thì lệnh bật từ app không xóa cảnh báo; khởi động lại sẽ xóa chốt như mã gốc.</p>
-<div class="actions"><a class="link" href="https://esp-light-control.vercel.app/" target="_blank" rel="noopener">Mở ESP Light Control</a><a class="link" href="/firmware">Về thư viện firmware</a><a class="link" href="/esp-light-latch-source.zip" download>Tải mã nguồn và hướng dẫn</a></div>
+<p>App hiển thị trạng thái relay, IP, tín hiệu Wi-Fi và lần kết nối. ADC, trạng thái chốt và cuộc gọi hiện xem qua Serial. Lệnh bật từ app hoặc khởi động lại không xóa chốt lịch sử trong NVS. Thực hiện xác nhận tại chỗ bằng D13 khi cảm biến bình thường theo firmware 1.2.x.</p>
+<div class="actions"><a class="link" href="https://esp-light-control.vercel.app/" target="_blank" rel="noopener">Mở ESP Light Control</a><a class="link" href="/firmware">Về thư viện firmware</a><a class="link" href="/esp-light-latch-source.zip" download>Tải mã nguồn lưu trữ (bản cũ)</a></div>
 </section>
 </div>
-<details class="technical-details"><summary>Bảo mật & phần cứng</summary><p>Không lưu JSON chứa mật khẩu trên máy dùng chung. Cấu hình lưu trên NVS của ESP32, chưa bật mã hóa flash. Chưa kiểm chứng phần cứng SIM800L/relay của bạn.</p></details><footer class="site-footer"><span>AppDock / ESP Light</span></footer>
+<details class="technical-details"><summary>Bảo mật & phần cứng</summary><p>Không lưu JSON chứa mật khẩu trên máy dùng chung. Cấu hình lưu trên NVS của ESP32, chưa bật mã hóa flash. Chưa kiểm chứng phần cứng SIM800/A76xx/SIM7600 hoặc relay của bạn.</p></details><footer class="site-footer"><span>AppDock / ESP Light</span></footer>
 </main>
 </body></html>
