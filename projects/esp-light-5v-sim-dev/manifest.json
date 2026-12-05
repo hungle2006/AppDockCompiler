@@ -1,9 +1,9 @@
 {
   "id": "esp-light-5v-sim-dev",
-  "title": "ESP Light 1.2.1 DEV.1 · SIM 2G/4G (5V)",
-  "description": "Bản nháp quản trị, chỉ tải 5V DC cách ly COM–NO. Giữ nguyên cảm biến, relay, Firebase, D13. Nhận diện SIM800/A76xx/SIM7600, AT có phản hồi và timeout. Cần xác minh UART, dịch vụ thoại/VoLTE nhà mạng và phần cứng. Không xóa SMS, không lưu AT&W. Chưa xác nhận biên dịch ESP32.",
+  "title": "ESP Light 1.2.1 DEV.1 · SIM 2G/4G (Thử nghiệm 5V)",
+  "description": "Bản DEV công khai, chỉ thử nghiệm trên tải 5V DC cách ly COM–NO. Chưa xác nhận biên dịch ESP32, cuộc gọi, VoLTE hoặc phần cứng. Không dùng cho điện lưới, hệ thống an toàn hoặc cảnh báo quan trọng. Nhận diện SIM800/A76xx/SIM7600, chọn UART, kiểm tra AT và timeout; không xóa SMS, không AT&W. Bản 1.2.0 vẫn được giữ nguyên.",
   "version": "1.2.1-dev.1",
-  "published": false,
+  "published": true,
   "boards": [
     "esp32"
   ],
