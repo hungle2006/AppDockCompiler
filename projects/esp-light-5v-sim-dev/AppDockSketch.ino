@@ -1,6 +1,7 @@
 // ESP Light 1.2.1-dev.1: SIM800 / A76xx / SIM7600 voice profile, ESP32 DevKit only.
 // Firebase project preconfigured; private device credentials are provisioned through USB Serial only.
 #include <Arduino.h>
+#include <cstring>
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
 #include <HTTPClient.h>
@@ -708,7 +709,7 @@ portMUX_TYPE stateMux = portMUX_INITIALIZER_UNLOCKED;
 
 bool callTriggered = false, callInProgress = false;
 bool simReady = false, simRegistered = false;
-bool phoneErrorPrinted = false, simQueryPending = false;
+bool phoneErrorPrinted = false;
 uint32_t callStartTime = 0, lastSensorLog = 0, lastAlarmSaveAttempt = 0;
 bool alarmSavePending = false;
 bool resetRaw = false, resetStable = false, resetArmed = false;
@@ -723,10 +724,10 @@ SimRequest simRequest = SIM_IDLE;
 uint32_t simSentAt = 0, simTimeout = 3000, simLastRx = 0;
 uint32_t simRetryAt = 0, simLastPin = 0, simLastReg = 0;
 bool simRestartWait = false, simSawData = false, simLineOverflow = false;
+bool simDiscardSmsLine = false;
 bool simHangupPending = false, simHangupFault = false;
 uint8_t simHangupAttempts = 0;
 int simRssi = 99;
-String simModel;
 
 String simLine, serialLine;
 bool serialOverflow = false;
@@ -860,7 +861,7 @@ const SimInitCommand simInit[] = {
   {"AT+CVHU=0", false, 3000}, {"AT+CREG=2", false, 3000},
   {"AT+CSCON=1", false, 3000}, {"AT+CGDCONT?", false, 3000},
   {"AT+COPS?", false, 8000}, {"AT+CLIP=1", false, 3000},
-  {"AT+CMGF=1", false, 3000}, {"AT+CNMI=2,1,0,0,0", false, 3000},
+  {"AT+CMGF=1", false, 3000}, {"AT+CNMI=2,1,0,0,0", true, 3000},
   {"AT+COUTGAIN=6", false, 3000}, {"AT+CMICGAIN=7", false, 3000}
 };
 constexpr size_t SIM_INIT_COUNT = sizeof(simInit) / sizeof(simInit[0]);
@@ -878,7 +879,7 @@ void simSend(const char *cmd, SimRequest kind, uint32_t now, uint32_t timeout) {
 void simRestart(uint32_t now) {
   simRequest = SIM_IDLE; simInitStep = 0; simProfile = SIM_UNKNOWN;
   simReady = false; simRegistered = false; simRssi = 99;
-  simModel = ""; simRestartWait = true; simRetryAt = now;
+  simRestartWait = true; simRetryAt = now;
   simLastPin = 0; simLastReg = 0;
 }
 // Registration read response: +CREG: <n>,<stat>[,...].
@@ -944,7 +945,11 @@ void readSIM(uint32_t now) {
     }
     if (simLineOverflow) { simLine = ""; simLineOverflow = false; continue; }
     simLine.trim();
+    if (simDiscardSmsLine) { simDiscardSmsLine = false; simLine = ""; continue; }
     if (!simLine.length()) continue;
+    if (simLine.startsWith("+CMT:") || simLine.startsWith("+CDS:") || simLine.startsWith("+CBM:")) {
+      simDiscardSmsLine = true; simLine = ""; continue;
+    }
     if (simLine == "RDY") {
       if (callInProgress) { simHangupFault = true; simHangupPending = false; }
       simRestart(now);
@@ -955,7 +960,6 @@ void readSIM(uint32_t now) {
       else if (model.indexOf("A767") >= 0 || model.indexOf("A760") >= 0) simProfile = SIM_A76;
       else if (model.indexOf("SIM7600") >= 0) simProfile = SIM_7600;
       if (simProfile != SIM_UNKNOWN) {
-        simModel = model;
         Serial.printf("SIM: detected %s\n", simProfile == SIM_800 ? "SIM800" : (simProfile == SIM_A76 ? "A76xx" : "SIM7600"));
       }
     }
@@ -1354,7 +1358,7 @@ void setup() {
   const bool bootAlarm = digitalRead(SENSOR_DIGITAL) == LOW;
   if (bootAlarm) digitalWrite(LED_ACTIVE, HIGH);
   analogReadResolution(12);
-  Serial2.begin(SIM_UART_BAUD, SERIAL_8N1, SIM_RX, SIM_TX);
+  Serial2.begin(strcmp(SIM_UART_BAUD, "115200") == 0 ? 115200 : 9600, SERIAL_8N1, SIM_RX, SIM_TX);
   serialLine.reserve(4096); simLine.reserve(200);
   restoreAlarm(bootAlarm);
   lastAlarmSaveAttempt = millis() - 5000;

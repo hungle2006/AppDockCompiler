@@ -32,10 +32,10 @@
       "label": "Baud UART module SIM",
       "type": "choice",
       "options": [
-        9600,
-        115200
+        "9600",
+        "115200"
       ],
-      "default": 9600
+      "default": "9600"
     },
     {
       "key": "SIM_AUDIO_TUNING",
