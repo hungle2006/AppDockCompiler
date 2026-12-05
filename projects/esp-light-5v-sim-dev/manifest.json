@@ -17,7 +17,7 @@
       "type": "integer",
       "min": 1000,
       "max": 60000,
-      "default": 25000
+      "default": 8000
     },
     {
       "key": "CLOUD_POLL_MS",
