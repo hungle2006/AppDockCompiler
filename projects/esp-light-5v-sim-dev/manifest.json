@@ -1,0 +1,47 @@
+{
+  "id": "esp-light-5v-sim-dev",
+  "title": "ESP Light 1.2.1 DEV.1 · SIM 2G/4G (5V)",
+  "description": "Bản nháp quản trị, chỉ tải 5V DC cách ly COM–NO. Giữ nguyên cảm biến, relay, Firebase, D13. Nhận diện SIM800/A76xx/SIM7600, AT có phản hồi và timeout. Cần xác minh UART, dịch vụ thoại/VoLTE nhà mạng và phần cứng. Không xóa SMS, không lưu AT&W. Chưa xác nhận biên dịch ESP32.",
+  "version": "1.2.1-dev.1",
+  "published": false,
+  "boards": [
+    "esp32"
+  ],
+  "libraries": [
+    "ArduinoJson"
+  ],
+  "fields": [
+    {
+      "key": "CALL_DURATION_MS",
+      "label": "Thời gian tối đa mỗi lần gọi (ms)",
+      "type": "integer",
+      "min": 1000,
+      "max": 60000,
+      "default": 25000
+    },
+    {
+      "key": "CLOUD_POLL_MS",
+      "label": "Chu kỳ đồng bộ Firestore (ms)",
+      "type": "integer",
+      "min": 15000,
+      "max": 60000,
+      "default": 15000
+    },
+    {
+      "key": "SIM_UART_BAUD",
+      "label": "Baud UART module SIM",
+      "type": "choice",
+      "options": [
+        "9600",
+        "115200"
+      ],
+      "default": "9600"
+    },
+    {
+      "key": "SIM_AUDIO_TUNING",
+      "label": "Áp dụng gain loa/mic A76xx (6/7)",
+      "type": "boolean",
+      "default": false
+    }
+  ]
+}
