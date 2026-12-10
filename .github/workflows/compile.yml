@@ -53,8 +53,8 @@ jobs:
         uses: arduino/setup-arduino-cli@v2
       - name: Validate config; generate C++ header
         env:
-          PROJECT_ID: ${{ inputs.project_id || 'led-blink' }}
-          BOARD_ID: ${{ inputs.board || 'uno' }}
+          PROJECT_ID: ${{ inputs.project_id || 'esp-light-5v-sim-dev' }}
+          BOARD_ID: ${{ inputs.board || 'esp32' }}
           CONFIG_B64: ${{ inputs.config_b64 || 'e30=' }}
           ALLOW_DRAFT: ${{ inputs.allow_draft || 'false' }}
         shell: bash
@@ -69,7 +69,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.arduino15
-          key: compiler-v1-${{ runner.os }}-${{ inputs.board || 'uno' }}
+          key: compiler-v1-${{ runner.os }}-${{ inputs.board || 'esp32' }}
       - name: Select board core
         shell: bash
         run: |
