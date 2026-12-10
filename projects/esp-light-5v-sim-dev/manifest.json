@@ -1,8 +1,8 @@
 {
   "id": "esp-light-5v-sim-dev",
-  "title": "ESP Light 1.2.1 DEV.1 · SIM 2G/4G (Thử nghiệm 5V)",
-  "description": "Bản DEV công khai, chỉ thử nghiệm trên tải 5V DC cách ly COM–NO. Chưa xác nhận biên dịch ESP32, cuộc gọi, VoLTE hoặc phần cứng. Không dùng cho điện lưới, hệ thống an toàn hoặc cảnh báo quan trọng. Nhận diện SIM800/A76xx/SIM7600, chọn UART, kiểm tra AT và timeout; không xóa SMS, không AT&W. Bản 1.2.0 vẫn được giữ nguyên.",
-  "version": "1.2.1-dev.1",
+  "title": "ESP Light 1.2.1 DEV.2 · SIM 2G/4G (Thử nghiệm 5V)",
+  "description": "Bản DEV công khai, chỉ thử nghiệm tải 5V DC cách ly COM–NO. UART SIM mặc định 115200 (chọn được 9600); thử gọi một lần mỗi đợt cảnh báo sau khởi tạo AT/model, không bắt buộc SIM READY hoặc đăng ký mạng; vẫn kiểm tra PIN, CREG và RSSI. Thời gian gọi mặc định 30 giây. Chưa xác nhận biên dịch ESP32, cuộc gọi, VoLTE hoặc phần cứng. Không dùng cho điện lưới, hệ thống an toàn hoặc cảnh báo quan trọng. Bản 1.2.0 giữ nguyên.",
+  "version": "1.2.1-dev.2",
   "published": true,
   "boards": [
     "esp32"
@@ -35,7 +35,7 @@
         "9600",
         "115200"
       ],
-      "default": "9600"
+      "default": "115200"
     },
     {
       "key": "SIM_AUDIO_TUNING",

@@ -1034,22 +1034,24 @@ void serviceSIM(uint32_t now) {
     const auto &item = simInit[simInitStep];
     simSend(item.cmd, SIM_INIT, now, item.timeout); return;
   }
+  // Prioritize one alarm dial after the AT/model handshake; do not wait for status polling.
+  const SharedState alarmState = snapshot();
+  if (alarmState.activated && !alarmState.localAcknowledged && !callTriggered) {
+    if (!validPhone(config.phone)) {
+      if (!phoneErrorPrinted) { Serial.println("ALARM LATCHED. No valid phone provisioned; call not sent."); phoneErrorPrinted = true; }
+    } else if (simProfile != SIM_UNKNOWN) {
+      // PIN/registration are diagnostic only; the modem decides whether ATD succeeds.
+      callTriggered = true; callInProgress = true; callStartTime = now;
+      Serial2.print("ATD"); Serial2.print(config.phone); Serial2.println(";");
+      Serial.printf("CALL ATTEMPT STARTED; SIMready=%d registered=%d; answer not confirmed.\n", simReady, simRegistered);
+      return;
+    }
+  }
   if (simLastPin == 0 || uint32_t(now - simLastPin) >= 10000) {
     simSend("AT+CPIN?", SIM_PIN, now, 3000); return;
   }
   if (simLastReg == 0 || uint32_t(now - simLastReg) >= 5000) {
     simSend("AT+CREG?", SIM_REG, now, 3000); return;
-  }
-  const SharedState alarmState = snapshot();
-  if (alarmState.activated && !alarmState.localAcknowledged && !callTriggered) {
-    if (!validPhone(config.phone)) {
-      if (!phoneErrorPrinted) { Serial.println("ALARM LATCHED. No valid phone provisioned; call not sent."); phoneErrorPrinted = true; }
-    } else if (simReady && simRegistered && simProfile != SIM_UNKNOWN) {
-      callTriggered = true; callInProgress = true; callStartTime = now;
-      Serial2.print("ATD"); Serial2.print(config.phone); Serial2.println(";");
-      Serial.println("CALL ATTEMPT STARTED; answer not confirmed.");
-      return;
-    }
   }
   if (uint32_t(now - lastRegistrationQuery) >= 15000) {
     lastRegistrationQuery = now;
@@ -1364,7 +1366,7 @@ void setup() {
   lastAlarmSaveAttempt = millis() - 5000;
   serviceSensor(millis());
   loadConfig();
-  Serial.println("ESP LIGHT 1.2.1-DEV.1 | GPIO32 LOW=ALARM | D13=LOCAL RESET | ISOLATED 5V LOAD ONLY");
+  Serial.println("ESP LIGHT 1.2.1-DEV.2 | GPIO32 LOW=ALARM | D13=LOCAL RESET | ISOLATED 5V LOAD ONLY");
   Serial.println("USB 115200 + newline: STATUS or config JSON. No remote alarm reset.");
   if (xTaskCreatePinnedToCore(cloudTask, "esplight-cloud", 16384, nullptr, 1, nullptr, 0) != pdPASS)
     Serial.println("Cloud task failed to start. Local alarm remains active.");
